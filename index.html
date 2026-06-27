@@ -1,18 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>رحلة البيئات</title>
+    <meta charset="UTF-8">
+    <title>لعبة البيئات التفاعلية</title>
     <style>
-        .box { width: 100px; height: 100px; border: 2px solid #333; margin: 10px; display: inline-block; text-align: center; line-height: 100px; font-size: 20px; }
+        body { font-family: Arial; padding: 20px; line-height: 2; text-align: center; }
+        .question { margin-bottom: 25px; border: 1px solid #ddd; padding: 15px; border-radius: 10px; }
     </style>
 </head>
 <body>
-    <h1>🌍 رحلة عبر 5 بيئات</h1>
-    <p>اسحب الحيوان للبيئة المناسبة:</p>
+    <h1>🌍 تحدي البيئات</h1>
+    
+    <div class="question">
+        <p>١. أين يعيش الثعلب؟</p>
+        <select onchange="check(this, 'الصحراء')">
+            <option value="">اختر...</option>
+            <option value="البحر">البحر</option>
+            <option value="الصحراء">الصحراء</option>
+            <option value="الغابة">الغابة</option>
+        </select>
+    </div>
 
-    <div class="box" draggable="true" ondragstart="event.dataTransfer.setData('text', 'fox')">🦊 ثعلب</div>
+    <div class="question">
+        <p>٢. أين يعيش الحوت؟</p>
+        <select onchange="check(this, 'البحر')">
+            <option value="">اختر...</option>
+            <option value="البحر">البحر</option>
+            <option value="الصحراء">الصحراء</option>
+            <option value="الجبل">الجبل</option>
+        </select>
+    </div>
 
-    <div class="box" ondrop="alert('أحسنت! الثعلب يعيش في الصحراء')" ondragover="event.preventDefault()">🏜️ الصحراء</div>
-    <div class="box" ondrop="alert('للأسف، الثعلب لا يعيش في البحر!')" ondragover="event.preventDefault()">🌊 البحر</div>
+    <div class="question">
+        <p>٣. أين تعيش الدببة القطبية؟</p>
+        <select onchange="check(this, 'القطب الشمالي')">
+            <option value="">اختر...</option>
+            <option value="الغابة">الغابة</option>
+            <option value="القطب الشمالي">القطب الشمالي</option>
+            <option value="الصحراء">الصحراء</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <p>٤. أين يعيش الجمل؟</p>
+        <select onchange="check(this, 'الصحراء')">
+            <option value="">اختر...</option>
+            <option value="البحر">البحر</option>
+            <option value="الصحراء">الصحراء</option>
+            <option value="المزرعة">المزرعة</option>
+        </select>
+    </div>
+
+    <script>
+        function check(s, correct) {
+            if(s.value === correct) { alert("ممتاز، إجابة صحيحة!"); }
+            else if(s.value !== "") { alert("إجابة خاطئة، حاول مرة أخرى."); }
+        }
+    </script>
 </body>
 </html>
